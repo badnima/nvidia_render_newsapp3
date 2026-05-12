@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: company-news-researcher
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 18
+      - key: NEWS_TIMEZONE
+        value: America/New_York
+      - key: CACHE_MS
+        value: 900000
+      - key: REQUEST_TIMEOUT_MS
+        value: 8000
+      - key: ARTICLES_PER_COMPANY
+        value: 4

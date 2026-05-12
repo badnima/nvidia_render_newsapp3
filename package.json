@@ -1,0 +1,17 @@
+{
+  "name": "company-news-researcher",
+  "version": "1.0.0",
+  "description": "Render-ready web app that finds today's top public news updates for a fixed company watchlist.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "fast-xml-parser": "^5.7.2"
+  }
+}

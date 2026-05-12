@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Company News Researcher</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <div>
+          <p class="eyebrow">NVIDIA watchlist</p>
+          <h1>Company News Researcher</h1>
+          <h3 class="app-link">
+            <a href="https://company-news-researcher.onrender.com" target="_blank" rel="noopener noreferrer">
+              company-news-researcher.onrender.com
+            </a>
+          </h3>
+        </div>
+        <div class="header-actions">
+          <label class="date-control">
+            <span>Date</span>
+            <input id="dateInput" type="date" />
+          </label>
+          <button id="refreshButton" type="button">Refresh</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="metrics-grid" aria-label="Digest metrics">
+        <article class="metric-box">
+          <span class="metric-label">Companies</span>
+          <strong id="companiesMetric">--</strong>
+        </article>
+        <article class="metric-box">
+          <span class="metric-label">Updates</span>
+          <strong id="updatesMetric">--</strong>
+        </article>
+        <article class="metric-box">
+          <span class="metric-label">Sources</span>
+          <strong id="sourcesMetric">--</strong>
+        </article>
+        <article class="metric-box">
+          <span class="metric-label">Generated</span>
+          <strong id="generatedMetric">--</strong>
+        </article>
+      </section>
+
+      <section class="toolbar" aria-label="Filters">
+        <div class="search-wrap">
+          <label for="companySearch">Company</label>
+          <input id="companySearch" type="search" placeholder="Search watchlist" autocomplete="off" />
+        </div>
+        <label class="toggle-wrap">
+          <input id="onlyWithNews" type="checkbox" />
+          <span>Only companies with updates</span>
+        </label>
+      </section>
+
+      <section id="warningPanel" class="warning-panel" hidden></section>
+      <section id="companyGrid" class="company-grid" aria-live="polite"></section>
+    </main>
+
+    <template id="loadingTemplate">
+      <article class="company-card skeleton-card">
+        <div class="skeleton title"></div>
+        <div class="skeleton line"></div>
+        <div class="skeleton line short"></div>
+      </article>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
